@@ -1,16 +1,59 @@
-# Synthetic planet selection — issue #7
+# Brain input: planet selection from EEG
 
-**SYNTHETIC EEG — NO LIVE BRAIN INPUT.** Generated two-channel microvolt samples
-pass through a causal filter, CCA decoder, quality/freshness gates and the core's
-canonical input validation. An accepted intent opens the same planet information
-state as ordinary input. No brain module imports serial, calls mission routes,
-fetches NASA data or changes a mission destination.
+Three ways a brain signal can open a planet card in the app. All of them use the app's normal
+input API (the same path as a mouse click), can only open planet cards, and never touch a
+mission, the FPGA or the serial port.
 
-The demonstration bridge is synthetic-only and deliberately has **no flashing
-UI**. A separate Octopus 16 acquisition adapter is available for qualification;
-it is not enabled in the widget. The widget's frequency selector configures the signal generator,
-not a predicted command; the decoder only sees samples. Operator rearm is required
-for every new context. Nothing here demonstrates human classification accuracy.
+| Source | What it is | Label the app shows |
+|---|---|---|
+| **Live EEG** (`live.py`, `alpha.py`) | PiEEG Octopus 16, g.tec Unicorn or any LSL stream. Close your eyes for about a second to switch planet; with a card open it means "back". | `live_eeg` |
+| **Recorded EEG** (`replay.py`, `gtec_ssvep.py`) | g.tec's SSVEP recording of real people watching flickering LEDs, replayed in real time and decoded from the signal alone. | `replay` |
+| **Synthetic test signal** (`controller.py`, `service.py`) | A generated two-frequency signal for testing the pipeline without any device. | `synthetic` |
+
+### Recorded EEG: results on g.tec's SSVEP data
+
+Full tables: `results/gtec_ssvep/RESULTS.md` (regenerate with
+`python -m app.brain.gtec_ssvep --data <folder>`). The data itself is not in the repository:
+g.tec asks that it is not reposted. Download `ssvep.zip` from github.com/unicorn-bi/Hackathon
+(Data Science section) and extract it, by default to `../datasets/gtec/ssvep` next to the repo.
+
+- Four targets (9, 10, 12, 15 Hz), filter-bank CCA, causal filtering, no training: subject 1 95 % at
+  1 s and 98-100 % from 1.5 s; subject 2 80 % at 2 s and 88 % at 4 s (chance 25 %, 40 trials each).
+- Trained TRCA does worse on this recording because trials are not phase-locked to the trigger
+  (measured phase-locking 0.13 to 0.77); the same code scores 100 % on phase-locked test signals.
+- Two targets as used in the app (10 vs 15 Hz), streaming decoder, real time: 38 of 40 recorded
+  trials decoded correctly, 2.1 s on average. The decision rule (minimum 1.5 s window) was chosen
+  on these same trials; the first setting tried (1.0 s) gave 34 of 40 in 1.5 s.
+
+```
+.venv/Scripts/python.exe -m app.brain.replay --evaluate                 # decoder accuracy, no app
+.venv/Scripts/python.exe -m app.brain.replay --planet mars              # into the running app (BRAIN_ENABLED=true)
+```
+
+### Live EEG
+
+```
+python -m app.brain.octopus --scan                                       # find the Octopus 16
+python -m app.brain.live --device octopus --address <address> --dry-run   # clicks only, no app
+python -m app.brain.live --device unicorn                                 # g.tec Unicorn via UnicornPy
+python -m app.brain.live --device lsl --stream-type EEG                   # any LSL EEG stream
+```
+
+Contact check, then 10 s eyes open and 10 s eyes closed (beeps tell you when). Calibration
+refuses to start if the two states do not separate. Packages: `requirements-live.txt`.
+The Octopus link runs in a tolerant mode for this switch: a few dropped Bluetooth packets are
+counted and skipped and a railed pin is ignored, instead of ending the session.
+
+**Hardware status.** The team ran live Octopus 16 and Unicorn control at the event on another
+laptop. `live.py` is a rewrite of that work and is tested here with generated signals against the
+real input API (`app/tests/brain/test_extensions.py`), not yet on the devices.
+
+## The synthetic test-signal pipeline (original issue #7)
+
+Generated two-channel microvolt samples pass through a causal filter, CCA decoder,
+quality/freshness gates and the core's canonical input validation. The widget's frequency
+selector configures the signal generator, not a predicted command; the decoder only sees samples.
+Operator rearm is required for every new context.
 
 ## Setup (separate Python 3.12 environment)
 
@@ -35,7 +78,7 @@ checkout when testing a future core revision. Tests import the real core validat
 and API; this module does not provide a competing core implementation. All 28 brain
 tests pass against merged dev on Python 3.12.10.
 
-## Quick controller simulator (no headset)
+## Keyboard controller (synthetic test signal, no device)
 
 Start the app's backend with `BRAIN_ENABLED=true` and open its normal frontend.
 From the repository root, run:
@@ -50,7 +93,7 @@ switching from an open card takes about eight seconds because Back is decoded
 first. These controls generate signals that pass through CCA and the real core
 input API. They do not directly set a frontend selection or issue mission commands.
 The app receives the normal selection events, so keep its browser open. No widget
-token or flashing is needed for this terminal simulator.
+token or flashing is needed for this terminal tool.
 
 For an automatic, finite demo or a single selection:
 

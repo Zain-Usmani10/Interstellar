@@ -90,7 +90,8 @@ The point for a viewer: **you can pull the wires out mid-flight and the mission 
 | FPGA mission computer | Runs on a real DE10-Lite, booting from its own flash. On the real board through the bridge: full 30-second missions to capture with the automatic blackout, recorded by our FPGA owner in the board log (`app/hardware/fpga/README.md`) |
 | Fault protection (three copies and a vote) | On the real board, per the same log: switch SW0 corrupted one copy, it was outvoted and the mission still completed; switch SW1 made all three disagree and the board went to safe mode with no capture burn |
 | Simulated controller | A software stand-in for the board so the app runs with no hardware. The screen says "Simulator" when it is used |
-| Brain input (optional extra) | A two-choice selector that opens a planet's information card. Synthetic signals only; no live EEG result is claimed |
+| Brain input (optional extra) | Opens planet cards, never missions. Recorded EEG from g.tec's SSVEP dataset is decoded and replayed into the app (results below). Live PiEEG Octopus 16 and g.tec Unicorn control ran at the event; the rewritten live code is tested against the real input API but not yet re-run on the devices |
+| Quantum lab (optional extra) | Real circuits on PennyLane's laptop simulator; every quantum answer is checked against trying all combinations |
 
 ## How we built it
 
@@ -99,11 +100,42 @@ The point for a viewer: **you can pull the wires out mid-flight and the mission 
 - **Frontend:** TypeScript, React, Three.js. It renders only what the backend reports.
 - **Shuttle computer:** Verilog on a Terasic DE10-Lite (Intel MAX 10), built in Quartus. Seven-segment and VGA cockpit displays.
 - **Bridge:** a Seeed XIAO ESP32S3 passing bytes between USB and the board's 3.3 V serial pins.
+- **Quantum:** PennyLane (Xanadu): QAOA for cargo dispatch and the 3-qubit bit-flip code, served by a small local service.
+- **Brain signals:** NumPy/SciPy decoders (CCA, filter-bank CCA, TRCA, alpha band power), Bluetooth LE (bleak), Lab Streaming Layer, g.tec UnicornPy.
 - **Tests:** over 400 automated backend tests, golden byte-for-byte protocol frames shared by the Python and Verilog sides, and an independent re-flight of every stored route.
 
 Four people built it in one weekend, working with AI coding agents (Claude Code, OpenAI Codex, Cursor) under written contracts: one shared protocol file, one owner per folder, every change reviewed and tested before it was merged.
 
 ---
+
+## After the hackathon: quantum computing and real brain signals
+
+Two extensions built on the same app, both optional and both kept away from the flight path.
+
+**Quantum cargo dispatch.** Orders wait at several planets; each shuttle can fly one per launch
+window; fuel costs points. Every legal flight becomes a qubit (12 on the default board), the goal
+becomes an Ising Hamiltonian, and QAOA on PennyLane searches all plans at once. Each run is checked
+against trying all 4,096 combinations. With 2 circuit layers and 500 measurements the best measured
+plan was the true optimum, and the optimum had a 96 % chance of appearing, against 11.5 % for blind
+guessing with the same number of tries. At this size a laptop can still check everything; the
+circuit shows the method that scales. Details: `app/quantum/README.md`.
+
+**Quantum error correction next to the FPGA.** The FPGA's triple-copy vote has a quantum twin, the
+3-qubit bit-flip code. In the Quantum lab you flip qubits and watch the syndrome find the error
+without reading the stored value: one flip is undone, two defeat it, just like switches SW0 and SW1
+on the board, and a phase flip passes straight through.
+
+**Real brain signals.**
+- *Recorded EEG:* g.tec's SSVEP dataset (people watching LEDs flicker at 9 to 15 Hz). Filter-bank CCA
+  with no training names the watched LED in 95 to 100 % of trials for subject 1 and up to 88 % for
+  subject 2 (chance 25 %). Replayed in real time into the app's planet choice, the streaming decoder
+  got 38 of 40 recorded trials right in 2.1 s on average.
+- *A finding:* the trained method (TRCA) does worse on this recording because the trials are not
+  phase-locked to the trigger; the same code scores 100 % on phase-locked test signals.
+- *Live EEG:* close your eyes for a second to switch planet, with PiEEG Octopus 16, g.tec Unicorn or
+  any LSL stream, after a 20-second calibration.
+
+Details and honest limits: `app/brain/README.md` and `app/brain/results/gtec_ssvep/RESULTS.md`.
 
 # Technical details
 
@@ -223,7 +255,8 @@ Open **http://localhost:5173**. No hardware is needed in simulator mode.
 | `app/hardware/xiao/` | Bridge firmware and link probe |
 | `app/contracts/` | The protocol, golden frames, JSON schemas and API description everyone builds against |
 | `app/data/` | Stored NASA data and validated routes |
-| `app/brain/` | Optional brain-input extension |
+| `app/brain/` | Brain input: live EEG switch, recorded-EEG decoding and replay |
+| `app/quantum/` | Quantum lab: QAOA cargo dispatch, bit-flip code |
 | `docs/plan/` | The design specification |
 
 ## Team
@@ -232,7 +265,7 @@ Abderrahmene Naceri · Sadat Tanzim · Affan Syed · Zain Usmani
 
 ## Credits
 
-Planet positions and constants: NASA/JPL Horizons. This project is not endorsed by NASA. Planet textures: Solar System Scope (CC BY 4.0). Third-party licences: `THIRD_PARTY_NOTICES.md`.
+Planet positions and constants: NASA/JPL Horizons. This project is not endorsed by NASA. Planet textures: Solar System Scope (CC BY 4.0). SSVEP recordings: g.tec medical engineering (hackathon dataset, not redistributed here). Quantum circuits: PennyLane by Xanadu. Third-party licences: `THIRD_PARTY_NOTICES.md`.
 
 AI tools used: Claude Code, OpenAI Codex, Cursor.
 
