@@ -56,3 +56,6 @@ app/brain/datasets/
 Thumbs.db
 .vscode/
 .idea/
+
+# Optional extension environments
+.venv-quantum/
