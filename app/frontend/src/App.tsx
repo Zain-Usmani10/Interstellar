@@ -5,6 +5,7 @@ import { BrandBlock } from "./components/BrandBlock";
 import { CalendarSpeedSlider } from "./components/CalendarSpeedSlider";
 import { DateTimeCorner } from "./components/DateTimeCorner";
 import { DetailsTray } from "./components/DetailsTray";
+import { QuantumLab } from "./quantum/QuantumLab";
 import { FlightProgress } from "./components/FlightProgress";
 import { LinkLight } from "./components/LinkLight";
 import {
@@ -531,6 +532,8 @@ export default function App() {
         onFaultSingle={() => void injectFault("single")}
         onFaultDivergence={() => void injectFault("divergence")}
       />
+
+      <QuantumLab />
 
       <div className="bci-float" aria-label="Optional brain widget">
         <BciSlot />

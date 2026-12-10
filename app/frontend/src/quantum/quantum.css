@@ -1,0 +1,505 @@
+/* Quantum lab: same glass language as the rest of the app (tokens from index.css). */
+
+.qlab-toggle {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 7.2rem;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.qlab-toggle:hover,
+.qlab-toggle.open {
+  color: var(--ink);
+  border-color: rgba(167, 139, 250, 0.55);
+}
+
+.qlab-glyph {
+  font-family: var(--font-mono);
+  color: #b9a4ff;
+  letter-spacing: 0;
+}
+
+.qlab {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(62rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 3rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.9rem;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.qlab-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.qlab-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.qlab-sub {
+  margin: 0.1rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.qlab-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.qlab-tabs button {
+  padding: 0.35rem 0.8rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.qlab-tabs button.on {
+  color: var(--ink);
+  border-color: rgba(167, 139, 250, 0.6);
+  background: rgba(167, 139, 250, 0.12);
+}
+
+.qlab-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.qlab-body {
+  overflow-y: auto;
+  padding: 0.9rem 1.1rem 1.1rem;
+}
+
+.qlab-lede {
+  margin: 0 0 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.qlab-label {
+  margin: 0 0 0.3rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.qlab-muted {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.qlab-muted.small,
+.small {
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.qlab-error {
+  color: #e59b9b;
+  font-size: 0.8rem;
+}
+
+.qlab-down {
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.6rem;
+  color: var(--ink);
+}
+
+.qlab-down code,
+.qlab-muted code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #b9a4ff;
+}
+
+.qlab input[type="range"] {
+  width: 100%;
+  accent-color: #a78bfa;
+}
+
+.qlab-run {
+  margin-top: 0.6rem;
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(167, 139, 250, 0.6);
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.35), rgba(126, 200, 192, 0.25));
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.qlab-run:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* dispatch */
+
+.qd-grid,
+.qc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.qd-orders ul,
+.qd-flights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.qd-orders li label {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 0.25rem 0.6rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+
+.qd-cargo {
+  color: var(--ink);
+}
+
+.qd-route,
+.qd-dates {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.qd-orders .qd-route {
+  grid-column: 2;
+}
+
+.qd-value {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 0.76rem;
+}
+
+.qd-deadline {
+  color: var(--warn);
+  font-size: 0.72rem;
+}
+
+.qd-result {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.qd-verdict {
+  margin: 0 0 0.8rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.qd-verdict.ok {
+  background: rgba(126, 200, 160, 0.14);
+  border: 1px solid rgba(126, 200, 160, 0.4);
+}
+
+.qd-verdict.warn {
+  background: rgba(224, 176, 106, 0.14);
+  border: 1px solid rgba(224, 176, 106, 0.4);
+}
+
+.qd-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.qd-flights li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+
+.qd-score {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.qd-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin: 0.9rem 0;
+}
+
+.qd-stat {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+}
+
+.qd-stat-value {
+  margin: 0.1rem 0;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.qd-charts {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1rem;
+}
+
+.qd-chart {
+  margin: 0;
+}
+
+.qd-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.qd-bars li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+}
+
+.qd-bits {
+  grid-row: span 2;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.qd-bar {
+  height: 0.55rem;
+  border-radius: 0.3rem;
+  background: rgba(126, 200, 192, 0.55);
+  min-width: 2px;
+}
+
+.qd-bars li.best .qd-bar {
+  background: linear-gradient(90deg, #a78bfa, #7ec8c0);
+}
+
+.qd-bars li.best .qd-bits,
+.qd-bars li.best .qd-bar-label {
+  color: var(--ink);
+}
+
+.qd-bars li.invalid .qd-bar {
+  background: rgba(192, 112, 112, 0.45);
+}
+
+.qd-bar-label {
+  color: var(--muted);
+}
+
+.qd-curve {
+  width: 100%;
+  height: auto;
+}
+
+.qd-cost-path {
+  fill: none;
+  stroke: #a78bfa;
+  stroke-width: 1.6;
+}
+
+.qd-best-line {
+  stroke: var(--accent);
+  stroke-dasharray: 4 4;
+}
+
+.qd-rejected {
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* error correction */
+
+.qc-qubits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.qc-qubit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.55rem 0.3rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-mono);
+}
+
+.qc-qubit small {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.qc-qubit.bit {
+  border-color: rgba(224, 176, 106, 0.7);
+  background: rgba(224, 176, 106, 0.12);
+}
+
+.qc-qubit.phase {
+  border-color: rgba(167, 139, 250, 0.7);
+  background: rgba(167, 139, 250, 0.12);
+}
+
+.qc-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.qc-card {
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--line);
+}
+
+.qc-card.ok {
+  border-color: rgba(126, 200, 160, 0.45);
+}
+
+.qc-card.bad {
+  border-color: rgba(192, 112, 112, 0.5);
+}
+
+.qc-big {
+  margin: 0.1rem 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.qc-circuit {
+  margin: 0.7rem 0 0;
+  padding: 0.6rem;
+  max-height: 11rem;
+  overflow: auto;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.35;
+  color: #cfd8e3;
+}
+
+.qc-sweep {
+  margin: 1rem 0 0;
+}
+
+.qc-sweep svg {
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+}
+
+.qc-axis {
+  stroke: var(--line);
+}
+
+.qc-tick {
+  fill: var(--muted);
+  font-size: 10px;
+}
+
+.qc-line {
+  fill: none;
+  stroke-width: 2;
+}
+
+.qc-line.one {
+  stroke: #c07070;
+}
+
+.qc-line.vote {
+  stroke: #7ec8c0;
+}
+
+.qc-line.quantum {
+  stroke: #a78bfa;
+  stroke-dasharray: 5 4;
+}
+
+.qc-legend {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.72rem;
+}
+
+.qc-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.9rem;
+  height: 2px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.qc-legend .one::before {
+  background: #c07070;
+}
+
+.qc-legend .vote::before {
+  background: #7ec8c0;
+}
+
+.qc-legend .quantum::before {
+  background: #a78bfa;
+}
+
+@media (max-width: 900px) {
+  .qd-grid,
+  .qc-grid,
+  .qd-compare,
+  .qd-charts,
+  .qc-row,
+  .qd-stats {
+    grid-template-columns: 1fr;
+  }
+}
