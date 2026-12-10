@@ -1,0 +1,552 @@
+{
+  "dataset": "g.tec SSVEP (Hack The Nest / BR41N.IO hackathon data)",
+  "frequencies_hz": [
+    9.0,
+    10.0,
+    12.0,
+    15.0
+  ],
+  "latency_s": 0.14,
+  "gaze_shift_s_for_itr": 0.5,
+  "filtering": "causal (forward-only)",
+  "subjects": {
+    "subject_1": {
+      "sessions": [
+        "subject_1_fvep_led_training_1",
+        "subject_1_fvep_led_training_2"
+      ],
+      "fs": 256.0,
+      "results": [
+        {
+          "window_s": 0.5,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.725,
+            "fbcca": 0.675,
+            "trca": 0.55
+          },
+          "itr_bits_per_min": {
+            "cca": 42.94,
+            "fbcca": 34.51,
+            "trca": 17.64
+          },
+          "fbcca_confusion": [
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              6,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              6,
+              1
+            ],
+            [
+              3,
+              1,
+              1,
+              5
+            ]
+          ]
+        },
+        {
+          "window_s": 1.0,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.875,
+            "fbcca": 0.95,
+            "trca": 0.65
+          },
+          "itr_bits_per_min": {
+            "cca": 50.33,
+            "fbcca": 65.37,
+            "trca": 20.45
+          },
+          "fbcca_confusion": [
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              9,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              9
+            ]
+          ]
+        },
+        {
+          "window_s": 1.5,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.95,
+            "fbcca": 0.975,
+            "trca": 0.65
+          },
+          "itr_bits_per_min": {
+            "cca": 49.03,
+            "fbcca": 53.75,
+            "trca": 15.34
+          },
+          "fbcca_confusion": [
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              9
+            ]
+          ]
+        },
+        {
+          "window_s": 2.0,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.975,
+            "fbcca": 0.975,
+            "trca": 0.65
+          },
+          "itr_bits_per_min": {
+            "cca": 43.0,
+            "fbcca": 43.0,
+            "trca": 12.27
+          },
+          "fbcca_confusion": [
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              9
+            ]
+          ]
+        },
+        {
+          "window_s": 3.0,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.975,
+            "fbcca": 1.0,
+            "trca": 0.825
+          },
+          "itr_bits_per_min": {
+            "cca": 30.72,
+            "fbcca": 34.29,
+            "trca": 18.06
+          },
+          "fbcca_confusion": [
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              10
+            ]
+          ]
+        },
+        {
+          "window_s": 4.0,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.975,
+            "fbcca": 1.0,
+            "trca": 0.725
+          },
+          "itr_bits_per_min": {
+            "cca": 23.89,
+            "fbcca": 26.67,
+            "trca": 9.54
+          },
+          "fbcca_confusion": [
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              10
+            ]
+          ]
+        }
+      ],
+      "phase_locking": [
+        {
+          "9.0": 0.128,
+          "10.0": 0.306,
+          "12.0": 0.766,
+          "15.0": 0.677
+        },
+        {
+          "9.0": 0.69,
+          "10.0": 0.37,
+          "12.0": 0.607,
+          "15.0": 0.704
+        }
+      ]
+    },
+    "subject_2": {
+      "sessions": [
+        "subject_2_fvep_led_training_1",
+        "subject_2_fvep_led_training_2"
+      ],
+      "fs": 256.0,
+      "results": [
+        {
+          "window_s": 0.5,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.35,
+            "fbcca": 0.425,
+            "trca": 0.375
+          },
+          "itr_bits_per_min": {
+            "cca": 2.14,
+            "fbcca": 6.3,
+            "trca": 3.3
+          },
+          "fbcca_confusion": [
+            [
+              8,
+              2,
+              0,
+              0
+            ],
+            [
+              6,
+              3,
+              1,
+              0
+            ],
+            [
+              5,
+              1,
+              4,
+              0
+            ],
+            [
+              2,
+              4,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "window_s": 1.0,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.5,
+            "fbcca": 0.6,
+            "trca": 0.4
+          },
+          "itr_bits_per_min": {
+            "cca": 8.3,
+            "fbcca": 15.8,
+            "trca": 3.12
+          },
+          "fbcca_confusion": [
+            [
+              9,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              5,
+              3,
+              0
+            ],
+            [
+              3,
+              1,
+              6,
+              0
+            ],
+            [
+              1,
+              5,
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "window_s": 1.5,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.6,
+            "fbcca": 0.75,
+            "trca": 0.35
+          },
+          "itr_bits_per_min": {
+            "cca": 11.85,
+            "fbcca": 23.77,
+            "trca": 1.07
+          },
+          "fbcca_confusion": [
+            [
+              9,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              9,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              7,
+              0
+            ],
+            [
+              2,
+              3,
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "window_s": 2.0,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.525,
+            "fbcca": 0.8,
+            "trca": 0.35
+          },
+          "itr_bits_per_min": {
+            "cca": 5.97,
+            "fbcca": 23.07,
+            "trca": 0.86
+          },
+          "fbcca_confusion": [
+            [
+              9,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              7,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              6
+            ]
+          ]
+        },
+        {
+          "window_s": 3.0,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.625,
+            "fbcca": 0.825,
+            "trca": 0.325
+          },
+          "itr_bits_per_min": {
+            "cca": 7.73,
+            "fbcca": 18.06,
+            "trca": 0.35
+          },
+          "fbcca_confusion": [
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              7,
+              0
+            ],
+            [
+              1,
+              3,
+              0,
+              6
+            ]
+          ]
+        },
+        {
+          "window_s": 4.0,
+          "trials": 40,
+          "accuracy": {
+            "cca": 0.625,
+            "fbcca": 0.875,
+            "trca": 0.275
+          },
+          "itr_bits_per_min": {
+            "cca": 6.02,
+            "fbcca": 16.78,
+            "trca": 0.03
+          },
+          "fbcca_confusion": [
+            [
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              8,
+              0
+            ],
+            [
+              1,
+              2,
+              0,
+              7
+            ]
+          ]
+        }
+      ],
+      "phase_locking": [
+        {
+          "9.0": 0.198,
+          "10.0": 0.658,
+          "12.0": 0.616,
+          "15.0": 0.592
+        },
+        {
+          "9.0": 0.179,
+          "10.0": 0.451,
+          "12.0": 0.309,
+          "15.0": 0.447
+        }
+      ]
+    }
+  },
+  "chance_level": 0.25,
+  "beats_chance_at_p05_above": 0.4,
+  "two_target": {
+    "frequencies_hz": [
+      10.0,
+      15.0
+    ],
+    "window_s": 2.0,
+    "trials": 40,
+    "accuracy": 0.925,
+    "beats_chance_at_p05_above": 0.65
+  }
+}

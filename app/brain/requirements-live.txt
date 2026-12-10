@@ -1,0 +1,6 @@
+# Live EEG devices for app/brain/live.py (install only what your device needs):
+#   Octopus 16 over Bluetooth LE:  bleak
+#   any LSL stream (Unicorn Suite's LSL app, PiEEG quickstart --lsl):  pylsl
+#   g.tec Unicorn direct: UnicornPy, shipped with g.tec's Unicorn Suite (not on PyPI)
+bleak==3.1.0
+pylsl

@@ -17,8 +17,12 @@ NOTIFY = "beb5483e-36e1-4688-b7f5-ea07361b26a8"
 UV_PER_COUNT = 1.2 / 4 / 8388607 * 1_000_000
 
 
-def decode_notification(data: bytes) -> list[tuple[int, np.ndarray]]:
-    """Strict whole notifications: reject tails/corruption, never silently resync."""
+def decode_notification(data: bytes, strict: bool = True) -> list[tuple[int, np.ndarray]]:
+    """Strict whole notifications: reject tails/corruption, never silently resync.
+
+    strict=False (alpha switch only): a channel at the ADC rail becomes NaN for that sample
+    instead of failing the whole stream; framing errors still fail.
+    """
     if not data or len(data) % 51:
         raise ValueError("notification must contain complete 51-byte packets")
     decoded = []
@@ -28,9 +32,12 @@ def decode_notification(data: bytes) -> list[tuple[int, np.ndarray]]:
             raise ValueError("invalid Octopus packet markers")
         values = [int.from_bytes(packet[2 + ch*3:5 + ch*3], "big", signed=True)
                   for ch in range(16)]
-        if any(value in (-8388608, 8388607) for value in values):
+        railed = [value in (-8388608, 8388607) for value in values]
+        if any(railed) and strict:
             raise ValueError("ADC rail saturation")
-        decoded.append((packet[1], np.asarray(values, dtype=np.float64) * UV_PER_COUNT))
+        uv = np.asarray(values, dtype=np.float64) * UV_PER_COUNT
+        uv[np.asarray(railed)] = np.nan
+        decoded.append((packet[1], uv))
     return decoded
 
 
@@ -41,7 +48,9 @@ class OctopusStream:
     checking is also required. Reconnect creates a new stream/calibration boundary.
     """
 
-    def __init__(self, channels=(0, 1), rate_hz=250.0, clock=time.monotonic):
+    MAX_TOLERATED_GAP = 32         # packets; a longer gap still fails, tolerant or not
+
+    def __init__(self, channels=(0, 1), rate_hz=250.0, clock=time.monotonic, tolerate_loss=False):
         if (not channels or len(set(channels)) != len(channels)
                 or any(type(ch) is not int or not 0 <= ch < 16 for ch in channels)):
             raise ValueError("select unique zero-based EEG channels 0..15")
@@ -52,6 +61,8 @@ class OctopusStream:
         self.last_time = None
         self.index = self.batch_id = 0
         self.failed = False
+        self.tolerate_loss = tolerate_loss
+        self.lost = 0
 
     def ingest(self, data: bytes) -> SampleBatch:
         if self.failed:
@@ -60,18 +71,23 @@ class OctopusStream:
         try:
             if self.last_time is not None and now - self.last_time > 0.5:
                 raise ValueError("stale acquisition")
-            packets = decode_notification(data)
+            packets = decode_notification(data, strict=not self.tolerate_loss)
             previous = self.counter
+            skipped = 0
             for counter, _ in packets:
                 if previous is not None and counter != (previous + 1) % 256:
-                    raise ValueError("packet loss, duplicate or device restart")
+                    gap = (counter - previous - 1) % 256
+                    if not self.tolerate_loss or gap == 255 or gap > self.MAX_TOLERATED_GAP:
+                        raise ValueError("packet loss, duplicate or device restart")
+                    skipped += gap         # BLE dropped a few packets: count them, keep the timeline
                 previous = counter
         except ValueError:
             self.failed = True
             raise
         values = np.stack([values for _, values in packets], axis=1)[list(self.channels)]
-        indices = np.arange(self.index, self.index + len(packets))
-        self.index += len(packets)
+        indices = np.arange(self.index + skipped, self.index + skipped + len(packets))
+        self.index += skipped + len(packets)
+        self.lost += skipped
         self.batch_id += 1
         self.counter, self.last_time = previous, now
         return SampleBatch(self.batch_id, values, indices, self.rate, now, "live_eeg")
@@ -97,7 +113,8 @@ class OctopusAdapter:
         if not isinstance(address, str) or not address.strip():
             raise ValueError("exact verified BLE address/identifier required")
         self.stream = OctopusStream(config.get("channels", (0, 1)),
-                                    config.get("sample_rate_hz", 250.0), self.clock)
+                                    config.get("sample_rate_hz", 250.0), self.clock,
+                                    tolerate_loss=bool(config.get("tolerate_loss", False)))
         self.rate = self.stream.rate
         self.size = round(self.rate / 10)
         self.queue = queue.Queue(maxsize=128)

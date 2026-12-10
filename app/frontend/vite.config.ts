@@ -12,6 +12,11 @@ export default defineConfig({
         changeOrigin: true,
         ws: true,
       },
+      // Optional quantum side service (app/quantum/service.py). Nothing breaks if it is off.
+      "/quantum": {
+        target: "http://127.0.0.1:8767",
+        changeOrigin: true,
+      },
     },
   },
 });

@@ -1,0 +1,12 @@
+# Optional extensions: quantum (PennyLane) and the brain tools that need a newer Python.
+# Separate environment, never the core's .venv:
+#   py -3.14 -m venv .venv-quantum
+#   .venv-quantum/Scripts/python.exe -m pip install -r app/quantum/requirements-quantum.txt
+# Verified on Windows x64, Python 3.14.3.
+pennylane==0.45.1
+numpy
+scipy
+fastapi
+uvicorn
+httpx
+pytest
