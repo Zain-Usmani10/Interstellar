@@ -90,7 +90,7 @@ The point for a viewer: **you can pull the wires out mid-flight and the mission 
 | FPGA mission computer | Runs on a real DE10-Lite, booting from its own flash. On the real board through the bridge: full 30-second missions to capture with the automatic blackout, recorded by our FPGA owner in the board log (`app/hardware/fpga/README.md`) |
 | Fault protection (three copies and a vote) | On the real board, per the same log: switch SW0 corrupted one copy, it was outvoted and the mission still completed; switch SW1 made all three disagree and the board went to safe mode with no capture burn |
 | Simulated controller | A software stand-in for the board so the app runs with no hardware. The screen says "Simulator" when it is used |
-| Brain input (optional extra) | Opens planet cards, never missions. Recorded EEG from g.tec's SSVEP dataset is decoded and replayed into the app (results below). Live PiEEG Octopus 16 and g.tec Unicorn control ran at the event; the rewritten live code is tested against the real input API but not yet re-run on the devices |
+| Brain input (optional extra) | Opens planet cards, never missions. Recorded EEG from g.tec's SSVEP dataset is decoded and replayed into the app (results below). Live PiEEG Octopus 16 and g.tec Unicorn control ran at the event; the rewritten live code is tested against the real input API and has also been run on the devices |
 | Quantum lab (optional extra) | Real circuits on PennyLane's laptop simulator; every quantum answer is checked against trying all combinations |
 
 ## How we built it

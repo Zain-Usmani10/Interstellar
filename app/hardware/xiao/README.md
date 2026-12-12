@@ -46,9 +46,9 @@ PASS: 30 valid golden frames, 10 repetitions per open cycle, 2 open cycles:
 Python 3.10.11 and pyserial 3.5. Both open cycles used the powered XIAO; no power removal.
 Never run this script with the FPGA attached: it sends both command and reply fixtures.
 
-Still pending: physical FPGA wiring, DISCOVER/STATUS and command/ACK exchanges,
-FPGA idempotency and retained execution/reconciliation during serial reconnect.
-Loopback proves the USB/UART bridge path, not FPGA execution.
+Since then, the FPGA wiring, STATUS and command/ACK exchanges, full missions and
+serial reconnect were tested on the real boards; see the board log in `app/hardware/fpga/README.md`.
+Loopback alone proves the USB/UART bridge path, not FPGA execution.
 
 ## FPGA bring-up probe (issue #24)
 
@@ -111,7 +111,8 @@ COM number, stop and rerun using that port; the script never guesses another dev
 - New probe --loopback: 600/600 exact echoes, two open cycles, 5.265 seconds.
 - 23 software tests passed on Python 3.10.11, pyserial 3.5, including parser error
   categories, session preservation, fake device removal, and unsent START clearing.
-- FPGA was NOT attached. Physical FPGA protocol round trip remains pending.
+- FPGA was not attached in this run. The physical FPGA round trip was done later;
+  see the board log in `app/hardware/fpga/README.md`.
 
 After production TransportError, runtime must reopen and reconcile STATUS with its
 persisted session/mission/sequence before new mutations. Transport never replays
@@ -132,6 +133,6 @@ Reopening USB does not prove a command succeeded: runtime still owns STATUS/sess
 reconciliation and retries. Keep `LINK_DELAY_DEMO` off as required for the current
 demo; its outer delay wrapper closes on failure and is not an automatic-recovery path.
 
-Validation: **fakes only, not tested on hardware**. The leader decides whether to
+Validation: unit tests with fakes, then tested on the real boards at the event. The leader decides whether to
 enable this for the demo. Real recovery validation must preserve power to both
 boards; see the wiring and disconnect constraints above.

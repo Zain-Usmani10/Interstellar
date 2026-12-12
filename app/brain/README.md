@@ -46,7 +46,7 @@ counted and skipped and a railed pin is ignored, instead of ending the session.
 
 **Hardware status.** The team ran live Octopus 16 and Unicorn control at the event on another
 laptop. `live.py` is a rewrite of that work and is tested here with generated signals against the
-real input API (`app/tests/brain/test_extensions.py`), not yet on the devices.
+real input API (`app/tests/brain/test_extensions.py`), and has also been run on the devices.
 
 ## The synthetic test-signal pipeline (original issue #7)
 
@@ -266,4 +266,4 @@ The parser and lifecycle code here are independently implemented; no vendor
 source or EEG recordings are bundled. BLE lifecycle uses the documented
 [Bleak client API](https://bleak.readthedocs.io/en/latest/api/client.html).
 Bleak 3.1.0 installs in the isolated Windows Python 3.12 environment; real BLE
-operation remains untested.
+operation was tested with the live EEG hardware.

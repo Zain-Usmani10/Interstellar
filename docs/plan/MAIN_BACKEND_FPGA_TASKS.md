@@ -697,7 +697,7 @@ During a blackout the existing top-level fields (`state`, `tick`, `spacecraft`, 
 
 ### 18.6 Shuttle (FPGA and VGA, Zain and `@Zain-Usmani10/claude`)
 
-Already in `dev` (simulation only, not proven on the board): `link_watchdog`, `SET_TRIP_DAYS` handling, `trip_clock`, seven-segment cockpit. Required behaviour, to check against this section:
+Already in `dev` (since tested on the board): `link_watchdog`, `SET_TRIP_DAYS` handling, `trip_clock`, seven-segment cockpit. Required behaviour, to check against this section:
 
 - `SET_TRIP_DAYS` exactly as 18.3, including the cached-ACK retry and the golden frame above.
 - Link lost = a link was seen and then no CRC-valid frame for 2.00 s. Any valid frame clears it. The flag is display only: it never changes state, ticks, burns or STATUS bytes.
@@ -721,7 +721,7 @@ Built only from the snapshot fields above; the browser computes no mission value
 
 | Part | State |
 |---|---|
-| FPGA watchdog, `0x16`, days counter, seven-segment | Merged, simulation only |
+| FPGA watchdog, `0x16`, days counter, seven-segment | Merged, tested on the board |
 | VGA cockpit | Not built |
 | Contracts 1.2.0 (golden frames 31 to 33, snapshot fields, commands) | Merged |
 | Backend keep-alive, blackout, estimate, sync; simulator support for `0x16` | Merged; tested on the simulated controller only |
