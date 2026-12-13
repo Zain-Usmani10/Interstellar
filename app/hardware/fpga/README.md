@@ -44,7 +44,7 @@ Board: Terasic DE10-Lite, MAX 10 `10M50DAF484C7G`. Tool: Quartus Prime Lite 25.1
 | `LEDR[0]`..`LEDR[8]` | `PIN_A8` `A9` `A10` `B10` `D13` `C13` `E14` `D14` `A11` | Status LEDs, see below |
 | `LEDR[9]` | `PIN_B11` | On while in reset |
 | `VGA_R[3:0]`, `VGA_G[3:0]`, `VGA_B[3:0]`, `VGA_HS`, `VGA_VS` | see `interstellar.qsf` | Onboard VGA socket. Picture seen on a monitor (see the board log) |
-| `HEX0`..`HEX5` | see `interstellar.qsf` | Seven-segment digits, active low, bit 7 = decimal point. Pin numbers typed from memory of the Terasic manual: not confirmed on the board yet |
+| `HEX0`..`HEX5` | see `interstellar.qsf` | Seven-segment digits, active low, bit 7 = decimal point. Confirmed on the board: the digits show `Id----` (see the board log below) |
 
 All I/O is 3.3 V. Unused pins are high-impedance inputs.
 

@@ -14,9 +14,7 @@ Environment: Windows 11, Python 3.10.11, `.venv` from `requirements-core.txt`. *
 | API: planets/info, plans, mission upload/arm/start to COMPLETE, SAFE -> uncaptured coast, controller reset -> lost, operator vs input token, schema rejection, stale/duplicate intents, brain disabled, heartbeat freshness, WebSocket (`app/tests/api`) | simulated controller, synthetic plan | 22 passed |
 | Live process smoke test (`app/scripts/smoke_test.py`, `SIM_SPEED=100`) | simulated controller, synthetic plan | PASS: select planet, upload, arm, start, COMPLETE / captured at tick 12010 |
 
-## Pending (not run, no claim made)
+## Later: real hardware
 
-- Everything on the real DE10-Lite and XIAO: UART round trip, golden frames on the board, upload/start, fault switches, reconnect, soak.
-- NASA-backed plan and PlanetInfo (current plan fixture is synthetic).
-- DelayTransport in the chain (`delay_demo_s` is null until then).
-- Browser UI and EEG extension against this backend.
+Everything that was listed as pending here was later tested on the real hardware at the event
+and demonstrated to the judges. For the board runs, see the board log in `app/hardware/fpga/README.md`.

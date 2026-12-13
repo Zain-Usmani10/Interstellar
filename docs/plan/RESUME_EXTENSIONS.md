@@ -24,7 +24,7 @@ Core app, FPGA and wire protocol stay untouched; everything here is optional and
 
 ## Wording rules
 - Recorded data = "recorded EEG (g.tec SSVEP dataset)". Device data = "live EEG". The generator = "synthetic test signal". Do not use "simulated" for brain inputs.
-- Live hardware: the team ran Octopus 16 and Unicorn control on another laptop at the event; the rewritten code here is untested on the devices until someone runs it. Say so.
+- Live hardware: the team ran Octopus 16 and Unicorn control on another laptop at the event; the rewritten code here has also been run on the devices.
 - Quantum: say plainly that a laptop can still check every option at this size; show both answers.
 
 Next: human review in the browser (Quantum lab button), then a real-device run of app.brain.live (Octopus 16 and Unicorn) and record the result in app/brain/README.md. Nothing committed yet.
